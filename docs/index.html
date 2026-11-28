@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#242039">
-<meta name="description" content="EmM7、EminMaj7、EmΔ7からMuseScoreの検索語を探せるChord Atlasの索引。">
+<meta name="description" content="MuseScoreで使える検索語と、未収録コードの作り方を表示するChord Atlasの索引。">
 <title>コード名検索 | Chord Atlas</title>
 <style>:root {
   color-scheme: light;
@@ -148,6 +148,20 @@ td:last-child .key-cell { display: flex; justify-content: space-between; align-i
 .inversions li { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; }
 .manual-copy { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
 .manual-copy.show-copy { top: auto; bottom: 56px; left: 50%; transform: translateX(-50%); width: min(420px, calc(100% - 24px)); height: 45px; opacity: 1; padding: 7px; background: white; z-index: 3; }
+.recipe { padding: 16px 20px 19px; }
+.recipe-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; }
+.recipe-context { color: var(--muted); font-size: 13px; margin-top: 7px; }
+.recipe-steps { display: grid; gap: 9px; padding-inline-start: 1.5rem; margin: 12px 0; }
+.recipe-steps li { padding-inline-start: 4px; }
+.recipe-steps li::marker { color: #755a94; font-weight: 700; }
+.recipe-steps code { font-weight: 680; }
+.recipe-steps .copy-block { margin-top: 8px; }
+.recipe-notes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 11px; background: #edf3df; border-radius: 6px; }
+.recipe-notes span { color: #53653b; font-size: 12px; }
+.recipe-notes code { color: #2c3b17; font-weight: 680; white-space: pre-wrap; }
+.recipe-note-help { margin: 0 0 11px; }
+.recipe-alternative { margin-top: 11px; }
+@media(max-width: 590px) { .recipe { padding: 12px 11px 15px; } }
 </style>
 </head>
 <body>
@@ -162,12 +176,12 @@ td:last-child .key-cell { display: flex; justify-content: space-between; align-i
   </header>
   <section id="top" class="hero wrap" aria-labelledby="title">
     <h1 id="title">コード名検索</h1>
-    <p>手元のコード表記から、MuseScoreで使える検索語を探す。</p>
+    <p>MuseScoreで使える検索語と、未収録コードの作り方を調べる。</p>
     <form class="search" id="search-form" role="search">
       <label class="sr" for="query">コード名または種類</label>
       <div class="search-field">
         <span class="glass" aria-hidden="true"></span>
-        <input id="query" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="例  EmM7、F#ø7、C/E">
+        <input id="query" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="例  BmM-5、C7(13)、EmM7">
         <button type="button" id="clear" aria-label="検索をクリア" title="検索をクリア" hidden>×</button>
         <kbd aria-hidden="true">/</kbd>
       </div>
@@ -175,6 +189,8 @@ td:last-child .key-cell { display: flex; justify-content: space-between; align-i
     </form>
     <div class="examples" aria-label="検索例">
       <span>試してみる</span>
+      <button type="button" data-query="BmM-5">BmM-5</button>
+      <button type="button" data-query="(13)">(13)</button>
       <button type="button" data-query="EmM7">EmM7</button>
       <button type="button" data-query="F#ø7">F#ø7</button>
       <button type="button" data-query="B♭7♭9">B♭7♭9</button>
@@ -272,11 +288,142 @@ function resultFor(root, quality, bass = null) {
   };
 }
 
-function find(text) {
+const diatonic = "CDEFGAB";
+const degrees = new Map([[2, 2], [3, 4], [4, 5], [5, 7], [6, 9], [9, 14], [11, 17], [13, 21]]);
+const naturalTension = /^\(\s*(9|11|13)\s*\)$/;
+const modifier = /^(add|omit|no|[#b+-])([#b+-]?)(13|11|9|6|5|4|3|2)/i;
+
+function parseChanges(suffix) {
+  const compact = suffix.replace(/\s/g, "");
+  if (!compact) return null;
+  const changes = [];
+  let remaining = compact;
+  let inGroup = false;
+  let afterChange = false;
+  while (remaining) {
+    const char = remaining[0];
+    if (char === "(" && !inGroup) {
+      remaining = remaining.slice(1);
+      inGroup = true;
+      afterChange = false;
+      continue;
+    }
+    if (char === ")" && inGroup && afterChange) {
+      remaining = remaining.slice(1);
+      inGroup = false;
+      continue;
+    }
+    if (/[，,、;]/.test(char) && afterChange) {
+      remaining = remaining.slice(1);
+      afterChange = false;
+      continue;
+    }
+    const token = remaining.match(modifier);
+    const tension = !token && inGroup && remaining.match(/^(13|11|9)(?=[),、;])/);
+    if (!token && !tension) return null;
+    if (tension) {
+      changes.push({ kind: "add", degree: Number(tension[1]), accidental: 0 });
+      remaining = remaining.slice(tension[0].length);
+    } else {
+      const [, op, sign, degree] = token;
+      const operator = op.toLowerCase();
+      const kind = operator === "add" ? "add" : ["no", "omit"].includes(operator) ? "omit" : "alter";
+      if (sign && kind !== "add") return null;
+      const accidental = { "#": 1, "+": 1, b: -1, "-": -1 }[kind === "alter" ? operator : sign.toLowerCase()] ?? 0;
+      changes.push({ kind, degree: Number(degree), accidental });
+      remaining = remaining.slice(token[0].length);
+    }
+    afterChange = true;
+  }
+  return !inGroup && afterChange && changes.length ? changes : null;
+}
+
+function startingQuality(suffix) {
+  const explicit = aliases.get(flavor(suffix))?.[0];
+  if (explicit) return { quality: explicit, shorthand: false };
+  if (/^[m-](?:M|maj)$|^min(?:M|maj)$/.test(suffix)) {
+    return { quality: aliases.get(flavor("m(maj7)"))[0], shorthand: true };
+  }
+  return null;
+}
+
+function readPitch(note) {
+  const [, letter, signs, octave] = note.match(/^([A-G])([#b]*)(-?\d+)$/);
+  const alteration = signs.startsWith("b") ? -signs.length : signs.length;
+  const number = Number(octave);
+  return { name: note, spelling: letter + signs, midi: 12 * (number + 1) + chromas.get(letter) + alteration,
+    step: number * 7 + diatonic.indexOf(letter) };
+}
+
+function writePitch(step, midi) {
+  const octave = Math.floor(step / 7);
+  const letter = diatonic[step - octave * 7];
+  const alteration = midi - (12 * (octave + 1) + chromas.get(letter));
+  return readPitch(letter + (alteration < 0 ? "b" : "#").repeat(Math.abs(alteration)) + octave);
+}
+
+function applyBass(notes, bass) {
+  const chroma = pitchClass(bass);
+  if (pitchClass(notes[0].spelling) === chroma) return null;
+  const before = notes.find((note) => pitchClass(note.spelling) === chroma);
+  let after = before ?? readPitch(bass + Math.floor(notes[0].step / 7));
+  while (after.midi >= notes[0].midi) after = writePitch(after.step - 7, after.midi - 12);
+  if (before) notes.splice(notes.indexOf(before), 1);
+  notes.unshift(after);
+  return { kind: before ? "bass-move" : "bass-add", before: before ? [before.name] : [], after: after.name };
+}
+
+function chordGuide(root, base, changes, bass, options = {}) {
+  const source = resultFor(spellings(root)[0], base.quality);
+  const notes = source.notes.map(readPitch);
+  const tonic = notes[0];
+  const edits = [];
+  for (const change of changes) {
+    const step = tonic.step + change.degree - 1;
+    const after = writePitch(step, tonic.midi + degrees.get(change.degree) + change.accidental);
+    const before = notes.filter((note) => note.step === step);
+    let remove = [];
+    if (change.kind === "omit") remove = before;
+    if (change.kind === "alter") remove = before.filter((note) => note.name !== after.name);
+    const add = change.kind !== "omit" && !before.some((note) => note.name === after.name);
+    for (const note of remove) notes.splice(notes.indexOf(note), 1);
+    if (add) notes.push(after);
+    if (!remove.length && !add) continue;
+    edits.push({ kind: add ? (remove.length ? "replace" : "add") : "omit", degree: change.degree,
+      before: remove.map((note) => note.name), after: add ? after.name : null,
+      semitones: add && remove.length === 1 ? after.midi - remove[0].midi : null });
+  }
+  notes.sort((a, b) => a.midi - b.midi);
+  if (bass) {
+    const action = applyBass(notes, bass);
+    if (action) edits.push(action);
+  }
+  return { type: "guide", root, source, edits, target: notes.map((note) => note.name),
+    shorthand: base.shorthand, ...options };
+}
+
+function findGuide(root, suffix, bass, implicitRoot = false) {
+  for (let cursor = suffix.length - 1; cursor >= 0; cursor--) {
+    const changes = parseChanges(suffix.slice(cursor));
+    if (!changes) continue;
+    const base = startingQuality(suffix.slice(0, cursor).trim());
+    if (!base) continue;
+    const tension = suffix.match(naturalTension)?.[1];
+    return chordGuide(root, base, changes, bass, {
+      implicitRoot,
+      alternate: tension ? spellings(root)[0] + tension : null,
+      tension: tension ? Number(tension) : null,
+    });
+  }
+  return null;
+}
+
+function find(text, defaultRoot = "C") {
   const raw = unpack(text);
   const root = rootPrefix(raw);
   const suffixOnly = aliases.get(flavor(raw));
   if (!root) {
+    if (naturalTension.test(raw)) return findGuide(defaultRoot, raw, null, true);
     if (suffixOnly) return { type: "quality", qualities: suffixOnly };
     const prefix = flavor(raw);
     return { type: "suggestions", qualities: qualities.filter((item) =>
@@ -295,11 +442,16 @@ function find(text) {
   }
 
   const found = aliases.get(flavor(suffix));
-  if (found) {
+  if (found && !naturalTension.test(suffix)) {
     const ordered = [...found].sort((a, b) => Number(b.suffix === suffix) - Number(a.suffix === suffix));
-    return { type: "chord", root, matches: ordered.flatMap((item) =>
-      spellings(root.note).map((note) => resultFor(note, item, bass))) };
+    const matches = ordered.flatMap((item) => spellings(root.note).map((note) => resultFor(note, item, bass)));
+    if (bass && matches[0].inversionBar === null) {
+      return chordGuide(root.note, { quality: matches[0].quality }, [], bass);
+    }
+    return { type: "chord", root, matches };
   }
+  const guide = findGuide(root.note, suffix, bass);
+  if (guide) return guide;
   if (suffixOnly) return { type: "quality", qualities: suffixOnly };
   const needle = flavor(suffix);
   return { type: "suggestions", root, qualities: qualities.filter((item) =>
@@ -313,7 +465,7 @@ const results = byId("results");
 const mode = byId("mode");
 const status = byId("status");
 const numbers = ["基本形", "第1転回形", "第2転回形", "第3転回形", "第4転回形", "第5転回形", "第6転回形"];
-const example = "EmM7";
+const example = "BmM-5";
 let activeFamily = "すべて";
 let clearStatus;
 
@@ -406,11 +558,105 @@ function resultContent(item, others, input) {
   return fragment;
 }
 
+function editInstruction(edit) {
+  const before = edit.before.map(noteText).join("、");
+  const after = edit.after ? noteText(edit.after) : "";
+  switch (edit.kind) {
+    case "add":
+      return after + " を同じ和音に加える（" + edit.degree + "度）。";
+    case "omit":
+      return before + " だけを選んで削除する（" + edit.degree + "度）。";
+    case "bass-add":
+      return after + " をいちばん低い音として加える。";
+    case "bass-move":
+      return before + " を " + after + " に移して、いちばん低い音にする。";
+    default: {
+      if (Math.abs(edit.semitones) === 1) {
+        const arrow = edit.semitones < 0 ? "↓" : "↑";
+        return before + " だけを選んで " + arrow + " を1回押し、" + after + " に変える。";
+      }
+      return before + " を " + after + " に変える。";
+    }
+  }
+}
+
+function guideContent(item, input) {
+  const recipe = el("div", "", "recipe");
+  const heading = el("code", item.implicitRoot ? item.source.root + unpack(input) : input, "result-title");
+  heading.id = "current-result";
+  heading.tabIndex = -1;
+  const header = el("div", "", "recipe-header");
+  header.append(heading);
+  if (item.implicitRoot) {
+    const label = el("label", "ルート音", "root-picker");
+    const select = el("select");
+    select.id = "recipe-root";
+    for (const option of rootSelect.options) select.append(option.cloneNode(true));
+    select.value = item.root;
+    select.addEventListener("change", () => {
+      rootSelect.value = select.value;
+      renderTable();
+      renderSearch();
+      byId("recipe-root")?.focus({ preventScroll: true });
+    });
+    label.append(select);
+    header.append(label);
+  }
+  recipe.append(header);
+
+  if (item.shorthand) {
+    const note = el("p", "ここでは mM を m(maj7) と読んでいます。", "recipe-context");
+    recipe.append(note);
+  } else if (item.tension) {
+    recipe.append(el("p", "ここでは、元の和音に " + item.tension + "度だけを足す場合の手順を表示します。", "recipe-context"));
+  }
+
+  const steps = el("ol", "", "recipe-steps");
+  const source = el("li");
+  const command = el("p");
+  command.append(document.createTextNode("MuseScoreで "), el("code", item.source.label),
+    document.createTextNode(" を検索。目印の右隣にある基本形（" + (item.source.marker + 1) + "小節）を ⌘C でコピーし、編集したい譜面に ⌘V。"));
+  const actions = el("div", "", "copy-block");
+  actions.append(button("検索語をコピー", "copy", item.source.label, "primary"),
+    button("基本形の小節番号をコピー", "copy", item.source.marker + 1, "secondary"));
+  source.append(command, actions);
+  steps.append(source);
+  for (const edit of item.edits) steps.append(el("li", editInstruction(edit)));
+  if (!item.edits.length) steps.append(el("li", "コピーした和音に必要な音がそろっています。"));
+  recipe.append(steps);
+
+  if (item.edits.some((edit) => edit.kind === "add" || edit.kind === "bass-add")) {
+    const help = el("details", "", "inversions recipe-note-help");
+    help.append(el("summary", "MuseScoreで和音に音を足す操作"),
+      el("p", "音符入力モードで和音の位置に移動し、Shift を押しながら A〜G を入力します。追加した音の高さは ↑↓ で半音ずつ、⌘↑↓ でオクターブ単位に調整できます。", "recipe-context"));
+    recipe.append(help);
+  }
+
+  const notes = el("div", "", "recipe-notes");
+  notes.append(el("span", "完成する音"), el("code", item.target.map(noteText).join("  ")));
+  recipe.append(notes);
+
+  if (item.alternate) {
+    const alternative = el("p", "", "recipe-context recipe-alternative");
+    const extraDegrees = { 9: "短7度", 11: "短7度・9度", 13: "短7度・9度・11度" };
+    alternative.append(document.createTextNode("譜面に収録されている "),
+      button(item.alternate, "query", item.alternate, "small-copy"),
+      document.createTextNode(" には " + extraDegrees[item.tension] + " も入っています。"));
+    recipe.append(alternative);
+  }
+  return recipe;
+}
+
 function renderSearch() {
   const text = query.value.trim();
   byId("clear").hidden = !text;
   const input = text || example;
-  const result = find(input);
+  const result = find(input, rootSelect.value);
+  if (result.type === "guide") {
+    mode.textContent = "近いコードから作る";
+    results.replaceChildren(guideContent(result, input));
+    return;
+  }
   if (result.type === "chord") {
     const [first, ...others] = result.matches;
     mode.textContent = !text ? "検索例 " + example : first.label === unpack(text) ? "登録表記" : "入力 " + text;
@@ -432,7 +678,7 @@ function renderSearch() {
     card.append(options);
   } else {
     card.append(el("h3", "対応するコードが見つかりませんでした"),
-      el("p", "Cmaj7、B♭7♭9、マイナーメジャーセブンなどの形で検索できます。"));
+      el("p", "元になるコードと変えたい音を書いて試してください。例：Bm(maj7)♭5、C7(13)、Cmaj7(no5)"));
     if (result.qualities.length) card.append(titleOptions(result.qualities, root));
   }
   results.replaceChildren(card);
@@ -518,7 +764,10 @@ for (const family of ["すべて", ...new Set(qualities.map((item) => item.famil
   filter.setAttribute("aria-pressed", String(family === activeFamily));
   filters.append(filter);
 }
-rootSelect.addEventListener("change", renderTable);
+rootSelect.addEventListener("change", () => {
+  renderTable();
+  if (naturalTension.test(unpack(query.value))) renderSearch();
+});
 query.addEventListener("input", renderSearch);
 byId("clear").addEventListener("click", () => { startLookup(""); query.focus(); });
 byId("search-form").addEventListener("submit", (event) => {
