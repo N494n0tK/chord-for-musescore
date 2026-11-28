@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#242039">
+<meta name="description" content="EmM7、EminMaj7、EmΔ7からMuseScoreの検索語を探せるChord Atlasの索引。">
+<title>コード名検索 | Chord Atlas</title>
+<style>:root {
+  color-scheme: light;
+  --ink: #27233b;
+  --muted: #645d76;
+  --violet: #29243f;
+  --violet-deep: #211c35;
+  --stroke: #e2ddeb;
+  --paper: #fcfbff;
+  --shell: #f3f0f8;
+  --lime: #ddefa4;
+  --lime-hover: #e9f9b8;
+  --lilac: #ede8f7;
+  --mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+*,*::before,*::after { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; min-width: 300px; background: var(--shell); color: var(--ink); }
+[hidden] { display: none !important; }
+button,input,select { font: inherit; color: inherit; }
+a { color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #8c63d3; outline-offset: 3px; }
+h1,h2,h3,p { margin: 0; }
+code,kbd { font-family: var(--mono); }
+.wrap { width: min(1030px, calc(100% - 54px)); margin-inline: auto; }
+.sr,.skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: absolute; left: .5rem; top: .5rem; padding: .4rem .7rem; color: var(--ink); background: white; z-index: 3; }
+.masthead {
+  background-color: var(--violet-deep); color: #f9f6ff;
+  background-image: repeating-linear-gradient(0deg, #bdace209 0px 1px, transparent 1px 12px);
+  background-size: 100% 61px; background-repeat: no-repeat; background-position: 0 72%;
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; border-bottom: 1px solid #534967; }
+.brand { display: flex; align-items: center; gap: 11px; font: 650 24px Georgia, serif; text-decoration: none; }
+.mark { display: grid; width: 34px; height: 34px; place-items: center; color: var(--violet-deep); background: var(--lime); border-radius: 7px; font: 25px Georgia, serif; }
+.toplinks { display: flex; align-items: center; gap: 16px; font-size: 13px; }
+.toplinks a { text-underline-offset: 4px; }
+.score-link { padding: 5px 10px; border: 1px solid #776989; border-radius: 6px; text-decoration: none; }
+.score-link:hover { background: #504564; }
+.hero { padding-block: 33px 40px; }
+.hero h1 { font-size: clamp(30px, 5vw, 52px); font-weight: 720; letter-spacing: -.05em; line-height: 1.12; }
+.hero > p { color: #ded5ec; margin-top: 11px; font-size: 14px; }
+.search { display: flex; gap: 8px; max-width: 770px; margin-top: 22px; }
+.search-field { display: flex; flex: 1; align-items: center; gap: 11px; min-width: 0; height: 55px; padding: 0 12px 0 17px; color: var(--ink); background: var(--paper); border-radius: 8px; }
+.search-field:focus-within { outline: 2px solid var(--lime); outline-offset: 3px; }
+.search-field input { flex: 1; min-width: 0; width: 100%; height: 100%; background: transparent; border: 0; outline: none; font: 18px var(--mono); }
+.search-field input::placeholder { color: #786d89; font-size: 14px; }
+.search-field input:focus-visible { outline: none; }
+.search-field #clear { background: var(--lilac); border: 0; border-radius: 4px; padding: 1px 8px; font-size: 18px; }
+.glass { display: inline-block; position: relative; width: 15px; height: 15px; border: 2px solid #635575; border-radius: 50%; flex: 0 0 auto; }
+.glass::after { content: ""; position: absolute; height: 2px; width: 6px; background: #635575; transform: rotate(45deg); left: 10px; top: 11px; }
+.search-field kbd { background: #f2eef7; border: 1px solid var(--stroke); color: var(--muted); border-radius: 4px; padding: 0 7px; }
+.primary { border: 1px solid transparent; background: var(--lime); color: #222d11; border-radius: 7px; padding: 8px 14px; font-weight: 720; }
+.primary:hover { background: var(--lime-hover); }
+.search > button { min-width: 77px; }
+.examples { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 15px; color: #ded5ec; font-size: 12px; }
+.examples > span { margin-right: 4px; }
+.examples button { border: 1px solid #736383; background: var(--violet); border-radius: 5px; padding: 3px 8px; color: #fff; font: 12px var(--mono); }
+.examples button:hover { background: #574868; }
+.main { padding-block: 27px 0; }
+.answer { background: var(--paper); border: 1px solid var(--stroke); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px #2521340b; }
+.section-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 19px; border-bottom: 1px solid var(--stroke); }
+.section-line h2 { font-size: 15px; }
+.mode { font-size: 12px; color: var(--muted); }
+.result-body { display: grid; grid-template-columns: minmax(155px,1fr) auto; gap: 10px 24px; padding: 17px 20px; align-items: center; }
+.result-title { font: 700 clamp(24px, 5vw, 38px)/1.2 var(--mono); letter-spacing: -.045em; overflow-wrap: anywhere; background: transparent; border: 0; padding: 0; max-width: 100%; color: var(--ink); }
+.result-title:focus { outline: 0; }
+.result-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; margin-top: 6px; color: var(--muted); font-size: 12px; }
+.result-meta span + span::before { content: '·'; margin-right: 10px; }
+.copy-block { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.copy-block button { min-height: 38px; }
+.secondary,.small-copy { border: 1px solid #d7cde5; background: #f1ebf8; color: #3a2e52; border-radius: 5px; padding: 4px 8px; font-size: 12px; }
+.secondary:hover,.small-copy:hover { background: #e5daf2; }
+.extra { display: grid; gap: 8px; padding: 0 20px 14px; font-size: 13px; }
+.extra p { color: #4f445f; }
+.slash { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; background: #ece6f5; color: #433354; border-radius: 6px; padding: 8px 10px; }
+.slash strong { font-weight: 700; }
+.slash .small-copy { background: var(--paper); }
+.related { display: flex; flex-wrap: wrap; gap: 5px 8px; padding: 0 20px 16px; align-items: center; }
+.related > p { color: var(--muted); font-size: 12px; }
+.related button,.result-options button { border: 1px solid #ddcfe9; border-radius: 6px; padding: 3px 8px; background: #f8f5fc; font: 13px var(--mono); }
+.related button:hover,.result-options button:hover { background: #eee5f7; }
+.guide { display: flex; align-items: flex-start; gap: 10px; padding: 11px 19px; background: #eee9f5; color: #50435f; border-top: 1px solid var(--stroke); font-size: 12px; }
+.guide .key { border: 1px solid #c9bed7; border-radius: 4px; padding: 0 6px; white-space: nowrap; background: #fbf8ff; font-family: var(--mono); }
+.guide kbd { white-space: nowrap; }
+.no-match { padding: 18px 20px; }
+.no-match h3 { font-size: 15px; }
+.no-match p { color: var(--muted); margin-top: 4px; font-size: 13px; }
+.result-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+.result-options small { color: var(--muted); }
+.index { margin-top: 37px; }
+.index-title { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.index-title h2 { font-size: 21px; letter-spacing: -.02em; }
+.index-title p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.root-picker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.root-picker select { min-width: 61px; border-radius: 6px; background: var(--paper); border: 1px solid #c6bad9; padding: 6px; color: var(--ink); font: 15px var(--mono); }
+.filters { margin-block: 13px 9px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.filters button { padding: 4px 9px; background: white; border: 1px solid #d8cce5; border-radius: 5px; color: var(--muted); font-size: 12px; }
+.filters button[aria-pressed="true"] { color: white; background: var(--violet); border-color: var(--violet); }
+.table-shell { border: 1px solid var(--stroke); border-radius: 9px; background: var(--paper); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th,td { padding: 10px 13px; text-align: left; min-width: 0; }
+thead { background: #eae3f4; color: #4f4065; }
+tbody tr + tr { border-top: 1px solid #f0ebf5; }
+tbody tr:hover { background: #f8f4fb; }
+table th:first-child { width: 29%; }
+table th:last-child { width: 28%; }
+.kind { font-weight: 650; }
+.aliases { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.aliases button { border: 0; padding: 0 4px; border-radius: 3px; background: #f2edf7; color: #534368; font: 12px/1.6 var(--mono); overflow-wrap: anywhere; }
+.aliases button:hover { background: #e3d6ef; }
+td:last-child .key-cell { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 3px; }
+.key-cell code { font-size: 13px; font-weight: 690; overflow-wrap: anywhere; }
+.key-cell .small-copy { padding: 2px 5px; font-size: 10px; }
+.footer { padding-block: 18px 24px; display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
+#status:not(:empty) { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 22px); width: max-content; padding: 6px 12px; color: white; background: var(--violet); border: 1px solid #796b96; border-radius: 7px; box-shadow: 0 3px 16px #2417362d; font-size: 12px; }
+.fail { padding: 18px 0; }
+@media(max-width: 590px) {
+  .wrap { width: calc(100% - 24px); }
+  .top { min-height: 54px; }
+  .brand { font-size: 20px; gap: 7px; }.mark { width: 27px; height: 27px; font-size: 20px; }
+  .toplinks { gap: 8px; font-size: 11px; }.score-link { padding: 3px 5px; }
+  .hero { padding-block: 26px 26px; }
+  .search-field { height: 48px; gap: 8px; padding-inline: 12px 6px; }
+  .search-field kbd { display: none; }.search-field input { font-size: 16px; }.search-field input::placeholder { font-size: 12px; }
+  .search > button { min-width: 56px; padding-inline: 8px; }
+  .main { padding-top: 18px; }.section-line { padding-inline: 11px; }
+  .result-body { grid-template-columns: 1fr; padding: 12px 11px; }
+  .extra,.related { padding-inline: 11px; }.guide { padding: 8px 11px; }
+  .result-meta { gap: 4px 6px; }.result-meta span + span::before { margin-right: 6px; }
+  .index { margin-top: 25px; }.index-title { align-items: end; }.index-title p { font-size: 12px; }
+  .root-picker { gap: 4px; }.root-picker select { min-width: 53px; }
+  th, td { padding: 7px 5px; font-size: 11px; vertical-align: top; }
+  .aliases button,.key-cell code { font-size: 11px; }
+  .key-cell .small-copy { font-size: 10px; }
+}
+.inversions summary { cursor: pointer; width: max-content; max-width: 100%; color: var(--muted); font-size: 12px; }
+.inversions ul { display: flex; flex-wrap: wrap; gap: 5px 9px; list-style: none; margin: 7px 0 0; padding: 0; }
+.inversions li { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; }
+.manual-copy { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
+.manual-copy.show-copy { top: auto; bottom: 56px; left: 50%; transform: translateX(-50%); width: min(420px, calc(100% - 24px)); height: 45px; opacity: 1; padding: 7px; background: white; z-index: 3; }
+</style>
+</head>
+<body>
+<a class="skip" href="#query">検索欄へ</a>
+<div class="masthead">
+  <header class="top wrap">
+    <a class="brand" href="#top" aria-label="Chord Atlas トップ"><span class="mark" aria-hidden="true">♬</span><span>Chord Atlas</span></a>
+    <nav class="toplinks" aria-label="関連リンク">
+      <a href="#index">対応表</a>
+      <a class="score-link" href="https://github.com/N494n0tK/chord-for-musescore/raw/refs/heads/main/Chord_Atlas.mscz" download><span aria-hidden="true">↓</span> 楽譜を入手</a>
+    </nav>
+  </header>
+  <section id="top" class="hero wrap" aria-labelledby="title">
+    <h1 id="title">コード名検索</h1>
+    <p>手元のコード表記から、MuseScoreで使える検索語を探す。</p>
+    <form class="search" id="search-form" role="search">
+      <label class="sr" for="query">コード名または種類</label>
+      <div class="search-field">
+        <span class="glass" aria-hidden="true"></span>
+        <input id="query" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="例  EmM7、F#ø7、C/E">
+        <button type="button" id="clear" aria-label="検索をクリア" title="検索をクリア" hidden>×</button>
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <button type="submit" class="primary">検索</button>
+    </form>
+    <div class="examples" aria-label="検索例">
+      <span>試してみる</span>
+      <button type="button" data-query="EmM7">EmM7</button>
+      <button type="button" data-query="F#ø7">F#ø7</button>
+      <button type="button" data-query="B♭7♭9">B♭7♭9</button>
+      <button type="button" data-query="C/E">C/E</button>
+    </div>
+  </section>
+</div>
+
+<main class="wrap main">
+  <section class="answer" aria-labelledby="result-heading">
+    <div class="section-line"><h2 id="result-heading">MuseScoreの検索語</h2><span id="mode" class="mode"></span></div>
+    <div id="results" aria-live="polite"></div>
+    <div class="guide"><span class="key">⌘F</span><p>Chord Atlasの譜面を開き、検索欄に貼り付けて <kbd>Enter</kbd>。Windowsでは <kbd>Ctrl+F</kbd>。</p></div>
+  </section>
+
+  <section class="index" id="index" aria-labelledby="index-heading">
+    <div class="index-title">
+      <div><h2 id="index-heading">表記の対応表</h2><p>43種類。ルート音を切り替えると、表の検索語も変わります。</p></div>
+      <label class="root-picker" for="root">ルート音<select id="root"></select></label>
+    </div>
+    <div id="filters" class="filters" aria-label="コードの種類"></div>
+    <div class="table-shell">
+      <table>
+        <thead><tr><th scope="col">コードの種類</th><th scope="col">入力例</th><th scope="col">MuseScoreの検索語</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap"><span>Chord Atlas · 731コード</span><a href="https://github.com/N494n0tK/chord-for-musescore">GitHubで収録一覧を見る</a></footer>
+<div id="status" role="status" aria-live="polite"></div>
+<noscript><p class="wrap fail">検索機能を使うにはブラウザのJavaScriptを有効にしてください。</p></noscript>
+<script id="atlas-data" type="application/json">{"roots":["C","C#","Db","D","D#","Eb","E","F","F#","Gb","G","G#","Ab","A","A#","Bb","B"],"qualities":[["","メジャー",["maj","major","M","△triad","メジャー","長三和音"],"三和音・5",[[1,"C4 E4 G4"],[5,"C#4 E#4 G#4"],[9,"Db4 F4 Ab4"],[13,"D4 F#4 A4"],[17,"D#4 F##4 A#4"],[21,"Eb4 G4 Bb4"],[25,"E4 G#4 B4"],[29,"F4 A4 C5"],[33,"F#4 A#4 C#5"],[37,"Gb4 Bb4 Db5"],[41,"G4 B4 D5"],[45,"G#3 B#3 D#4"],[49,"Ab3 C4 Eb4"],[53,"A3 C#4 E4"],[57,"A#3 C##4 E#4"],[61,"Bb3 D4 F4"],[65,"B3 D#4 F#4"]]],["m","マイナー",["min","minor","-","mi","マイナー","短三和音"],"三和音・5",[[69,"C4 Eb4 G4"],[73,"C#4 E4 G#4"],[77,"Db4 Fb4 Ab4"],[81,"D4 F4 A4"],[85,"D#4 F#4 A#4"],[89,"Eb4 Gb4 Bb4"],[93,"E4 G4 B4"],[97,"F4 Ab4 C5"],[101,"F#4 A4 C#5"],[105,"Gb4 Bbb4 Db5"],[109,"G4 Bb4 D5"],[113,"G#3 B3 D#4"],[117,"Ab3 Cb4 Eb4"],[121,"A3 C4 E4"],[125,"A#3 C#4 E#4"],[129,"Bb3 Db4 F4"],[133,"B3 D4 F#4"]]],["dim","ディミニッシュ",["°","o","diminished","m♭5","減三和音"],"三和音・5",[[137,"C4 Eb4 Gb4"],[141,"C#4 E4 G4"],[145,"Db4 Fb4 Abb4"],[149,"D4 F4 Ab4"],[153,"D#4 F#4 A4"],[157,"Eb4 Gb4 Bbb4"],[161,"E4 G4 Bb4"],[165,"F4 Ab4 Cb5"],[169,"F#4 A4 C5"],[173,"Gb4 Bbb4 Dbb5"],[177,"G4 Bb4 Db5"],[181,"G#4 B4 D5"],[185,"Ab4 Cb5 Ebb5"],[189,"A3 C4 Eb4"],[193,"A#3 C#4 E4"],[197,"Bb3 Db4 Fb4"],[201,"B3 D4 F4"]]],["aug","オーギュメント",["+","augmented","(#5)","maj#5","増三和音"],"三和音・5",[[205,"C4 E4 G#4"],[209,"C#4 E#4 G##4"],[213,"Db4 F4 A4"],[217,"D4 F#4 A#4"],[221,"D#4 F##4 A##4"],[225,"Eb4 G4 B4"],[229,"E4 G#4 B#4"],[233,"F4 A4 C#5"],[237,"F#4 A#4 C##5"],[241,"Gb4 Bb4 D5"],[245,"G4 B4 D#5"],[249,"G#3 B#3 D##4"],[253,"Ab3 C4 E4"],[257,"A3 C#4 E#4"],[261,"A#3 C##4 E##4"],[265,"Bb3 D4 F#4"],[269,"B3 D#4 F##4"]]],["sus2","サス2",["sus(2)","sus 2","(sus2)","suspended second"],"三和音・5",[[273,"C4 D4 G4"],[277,"C#4 D#4 G#4"],[281,"Db4 Eb4 Ab4"],[285,"D4 E4 A4"],[289,"D#4 E#4 A#4"],[293,"Eb4 F4 Bb4"],[297,"E4 F#4 B4"],[301,"F4 G4 C5"],[305,"F#4 G#4 C#5"],[309,"Gb4 Ab4 Db5"],[313,"G4 A4 D5"],[317,"G#3 A#3 D#4"],[321,"Ab3 Bb3 Eb4"],[325,"A3 B3 E4"],[329,"A#3 B#3 E#4"],[333,"Bb3 C4 F4"],[337,"B3 C#4 F#4"]]],["sus4","サス4",["sus","sus(4)","(sus4)","suspended fourth"],"三和音・5",[[341,"C4 F4 G4"],[345,"C#4 F#4 G#4"],[349,"Db4 Gb4 Ab4"],[353,"D4 G4 A4"],[357,"D#4 G#4 A#4"],[361,"Eb4 Ab4 Bb4"],[365,"E4 A4 B4"],[369,"F4 Bb4 C5"],[373,"F#4 B4 C#5"],[377,"Gb4 Cb5 Db5"],[381,"G4 C5 D5"],[385,"G#3 C#4 D#4"],[389,"Ab3 Db4 Eb4"],[393,"A3 D4 E4"],[397,"A#3 D#4 E#4"],[401,"Bb3 Eb4 F4"],[405,"B3 E4 F#4"]]],["5","パワーコード",["power","power chord","(5)","パワーコード"],"三和音・5",[[409,"C4 G4"],[412,"C#4 G#4"],[415,"Db4 Ab4"],[418,"D4 A4"],[421,"D#4 A#4"],[424,"Eb4 Bb4"],[427,"E4 B4"],[430,"F4 C5"],[433,"F#4 C#5"],[436,"Gb4 Db5"],[439,"G4 D5"],[442,"G#3 D#4"],[445,"Ab3 Eb4"],[448,"A3 E4"],[451,"A#3 E#4"],[454,"Bb3 F4"],[457,"B3 F#4"]]],["6","メジャー6",["maj6","M6","major sixth","major6"],"6th・add",[[460,"C4 E4 G4 A4"],[465,"C#4 E#4 G#4 A#4"],[470,"Db4 F4 Ab4 Bb4"],[475,"D4 F#4 A4 B4"],[480,"D#4 F##4 A#4 B#4"],[485,"Eb4 G4 Bb4 C5"],[490,"E4 G#4 B4 C#5"],[495,"F4 A4 C5 D5"],[500,"F#4 A#4 C#5 D#5"],[505,"Gb4 Bb4 Db5 Eb5"],[510,"G3 B3 D4 E4"],[515,"G#3 B#3 D#4 E#4"],[520,"Ab3 C4 Eb4 F4"],[525,"A3 C#4 E4 F#4"],[530,"A#3 C##4 E#4 F##4"],[535,"Bb3 D4 F4 G4"],[540,"B3 D#4 F#4 G#4"]]],["m6","マイナー6",["min6","-6","minor6","minor sixth"],"6th・add",[[545,"C4 Eb4 G4 A4"],[550,"C#4 E4 G#4 A#4"],[555,"Db4 Fb4 Ab4 Bb4"],[560,"D4 F4 A4 B4"],[565,"D#4 F#4 A#4 B#4"],[570,"Eb4 Gb4 Bb4 C5"],[575,"E4 G4 B4 C#5"],[580,"F4 Ab4 C5 D5"],[585,"F#4 A4 C#5 D#5"],[590,"Gb4 Bbb4 Db5 Eb5"],[595,"G3 Bb3 D4 E4"],[600,"G#3 B3 D#4 E#4"],[605,"Ab3 Cb4 Eb4 F4"],[610,"A3 C4 E4 F#4"],[615,"A#3 C#4 E#4 F##4"],[620,"Bb3 Db4 F4 G4"],[625,"B3 D4 F#4 G#4"]]],["add9","メジャーadd9",["(add9)","majadd9","add(9)","add ninth"],"6th・add",[[630,"C4 E4 G4 D5"],[635,"C#4 E#4 G#4 D#5"],[640,"Db4 F4 Ab4 Eb5"],[645,"D4 F#4 A4 E5"],[650,"D#4 F##4 A#4 E#5"],[655,"Eb4 G4 Bb4 F5"],[660,"E4 G#4 B4 F#5"],[665,"F3 A3 C4 G4"],[670,"F#3 A#3 C#4 G#4"],[675,"Gb3 Bb3 Db4 Ab4"],[680,"G3 B3 D4 A4"],[685,"G#3 B#3 D#4 A#4"],[690,"Ab3 C4 Eb4 Bb4"],[695,"A3 C#4 E4 B4"],[700,"A#3 C##4 E#4 B#4"],[705,"Bb3 D4 F4 C5"],[710,"B3 D#4 F#4 C#5"]]],["madd9","マイナーadd9",["m(add9)","minadd9","-add9","minor add9"],"6th・add",[[715,"C4 Eb4 G4 D5"],[720,"C#4 E4 G#4 D#5"],[725,"Db4 Fb4 Ab4 Eb5"],[730,"D4 F4 A4 E5"],[735,"D#4 F#4 A#4 E#5"],[740,"Eb4 Gb4 Bb4 F5"],[745,"E4 G4 B4 F#5"],[750,"F3 Ab3 C4 G4"],[755,"F#3 A3 C#4 G#4"],[760,"Gb3 Bbb3 Db4 Ab4"],[765,"G3 Bb3 D4 A4"],[770,"G#3 B3 D#4 A#4"],[775,"Ab3 Cb4 Eb4 Bb4"],[780,"A3 C4 E4 B4"],[785,"A#3 C#4 E#4 B#4"],[790,"Bb3 Db4 F4 C5"],[795,"B3 D4 F#4 C#5"]]],["add11","メジャーadd11",["(add11)","majadd11","add(11)","add eleventh"],"6th・add",[[800,"C4 E4 G4 F5"],[805,"C#4 E#4 G#4 F#5"],[810,"Db4 F4 Ab4 Gb5"],[815,"D4 F#4 A4 G5"],[820,"D#3 F##3 A#3 G#4"],[825,"Eb3 G3 Bb3 Ab4"],[830,"E3 G#3 B3 A4"],[835,"F3 A3 C4 Bb4"],[840,"F#3 A#3 C#4 B4"],[845,"Gb3 Bb3 Db4 Cb5"],[850,"G3 B3 D4 C5"],[855,"G#3 B#3 D#4 C#5"],[860,"Ab3 C4 Eb4 Db5"],[865,"A3 C#4 E4 D5"],[870,"A#3 C##4 E#4 D#5"],[875,"Bb3 D4 F4 Eb5"],[880,"B3 D#4 F#4 E5"]]],["madd11","マイナーadd11",["m(add11)","minadd11","-add11","minor add11"],"6th・add",[[885,"C4 Eb4 G4 F5"],[890,"C#4 E4 G#4 F#5"],[895,"Db4 Fb4 Ab4 Gb5"],[900,"D4 F4 A4 G5"],[905,"D#3 F#3 A#3 G#4"],[910,"Eb3 Gb3 Bb3 Ab4"],[915,"E3 G3 B3 A4"],[920,"F3 Ab3 C4 Bb4"],[925,"F#3 A3 C#4 B4"],[930,"Gb3 Bbb3 Db4 Cb5"],[935,"G3 Bb3 D4 C5"],[940,"G#3 B3 D#4 C#5"],[945,"Ab3 Cb4 Eb4 Db5"],[950,"A3 C4 E4 D5"],[955,"A#3 C#4 E#4 D#5"],[960,"Bb3 Db4 F4 Eb5"],[965,"B3 D4 F#4 E5"]]],["6/9","6・9",["69","6add9","6(9)","6(add9)","maj6/9","6-9"],"6th・add",[[970,"C4 E4 G4 A4 D5"],[976,"C#4 E#4 G#4 A#4 D#5"],[982,"Db4 F4 Ab4 Bb4 Eb5"],[988,"D4 F#4 A4 B4 E5"],[994,"D#4 F##4 A#4 B#4 E#5"],[1000,"Eb4 G4 Bb4 C5 F5"],[1006,"E4 G#4 B4 C#5 F#5"],[1012,"F3 A3 C4 D4 G4"],[1018,"F#3 A#3 C#4 D#4 G#4"],[1024,"Gb3 Bb3 Db4 Eb4 Ab4"],[1030,"G3 B3 D4 E4 A4"],[1036,"G#3 B#3 D#4 E#4 A#4"],[1042,"Ab3 C4 Eb4 F4 Bb4"],[1048,"A3 C#4 E4 F#4 B4"],[1054,"A#3 C##4 E#4 F##4 B#4"],[1060,"Bb3 D4 F4 G4 C5"],[1066,"B3 D#4 F#4 G#4 C#5"]]],["m6/9","マイナー6・9",["m69","min6/9","-6/9","m6add9","m6(9)","m6(add9)"],"6th・add",[[1072,"C4 Eb4 G4 A4 D5"],[1078,"C#4 E4 G#4 A#4 D#5"],[1084,"Db4 Fb4 Ab4 Bb4 Eb5"],[1090,"D4 F4 A4 B4 E5"],[1096,"D#4 F#4 A#4 B#4 E#5"],[1102,"Eb4 Gb4 Bb4 C5 F5"],[1108,"E4 G4 B4 C#5 F#5"],[1114,"F3 Ab3 C4 D4 G4"],[1120,"F#3 A3 C#4 D#4 G#4"],[1126,"Gb3 Bbb3 Db4 Eb4 Ab4"],[1132,"G3 Bb3 D4 E4 A4"],[1138,"G#3 B3 D#4 E#4 A#4"],[1144,"Ab3 Cb4 Eb4 F4 Bb4"],[1150,"A3 C4 E4 F#4 B4"],[1156,"A#3 C#4 E#4 F##4 B#4"],[1162,"Bb3 Db4 F4 G4 C5"],[1168,"B3 D4 F#4 G#4 C#5"]]],["7","ドミナント7",["dom7","dominant7","dominant seventh","属七"],"7th",[[1174,"C4 E4 G4 Bb4"],[1179,"C#4 E#4 G#4 B4"],[1184,"Db4 F4 Ab4 Cb5"],[1189,"D4 F#4 A4 C5"],[1194,"D#4 F##4 A#4 C#5"],[1199,"Eb4 G4 Bb4 Db5"],[1204,"E4 G#4 B4 D5"],[1209,"F4 A4 C5 Eb5"],[1214,"F#4 A#4 C#5 E5"],[1219,"Gb4 Bb4 Db5 Fb5"],[1224,"G3 B3 D4 F4"],[1229,"G#3 B#3 D#4 F#4"],[1234,"Ab3 C4 Eb4 Gb4"],[1239,"A3 C#4 E4 G4"],[1244,"A#3 C##4 E#4 G#4"],[1249,"Bb3 D4 F4 Ab4"],[1254,"B3 D#4 F#4 A4"]]],["maj7","メジャー7",["M7","Δ","△","Δ7","△7","Maj7","major7","major seventh","メジャーセブン","長七"],"7th",[[1259,"C4 E4 G4 B4"],[1264,"C#4 E#4 G#4 B#4"],[1269,"Db4 F4 Ab4 C5"],[1274,"D4 F#4 A4 C#5"],[1279,"D#4 F##4 A#4 C##5"],[1284,"Eb4 G4 Bb4 D5"],[1289,"E4 G#4 B4 D#5"],[1294,"F4 A4 C5 E5"],[1299,"F#3 A#3 C#4 E#4"],[1304,"Gb3 Bb3 Db4 F4"],[1309,"G3 B3 D4 F#4"],[1314,"G#3 B#3 D#4 F##4"],[1319,"Ab3 C4 Eb4 G4"],[1324,"A3 C#4 E4 G#4"],[1329,"A#3 C##4 E#4 G##4"],[1334,"Bb3 D4 F4 A4"],[1339,"B3 D#4 F#4 A#4"]]],["m7","マイナー7",["min7","-7","mi7","minor7","minor seventh","マイナーセブン","短七"],"7th",[[1344,"C4 Eb4 G4 Bb4"],[1349,"C#4 E4 G#4 B4"],[1354,"Db4 Fb4 Ab4 Cb5"],[1359,"D4 F4 A4 C5"],[1364,"D#4 F#4 A#4 C#5"],[1369,"Eb4 Gb4 Bb4 Db5"],[1374,"E4 G4 B4 D5"],[1379,"F4 Ab4 C5 Eb5"],[1384,"F#4 A4 C#5 E5"],[1389,"Gb4 Bbb4 Db5 Fb5"],[1394,"G3 Bb3 D4 F4"],[1399,"G#3 B3 D#4 F#4"],[1404,"Ab3 Cb4 Eb4 Gb4"],[1409,"A3 C4 E4 G4"],[1414,"A#3 C#4 E#4 G#4"],[1419,"Bb3 Db4 F4 Ab4"],[1424,"B3 D4 F#4 A4"]]],["m(maj7)","マイナーメジャー7",["mM7","mmaj7","minMaj7","m(M7)","mΔ","mΔ7","m△7","-Δ7","min(maj7)","minM7","minor major7","minor major seventh","マイナーメジャーセブン","短三長七"],"7th",[[1429,"C4 Eb4 G4 B4"],[1434,"C#4 E4 G#4 B#4"],[1439,"Db4 Fb4 Ab4 C5"],[1444,"D4 F4 A4 C#5"],[1449,"D#4 F#4 A#4 C##5"],[1454,"Eb4 Gb4 Bb4 D5"],[1459,"E4 G4 B4 D#5"],[1464,"F4 Ab4 C5 E5"],[1469,"F#3 A3 C#4 E#4"],[1474,"Gb3 Bbb3 Db4 F4"],[1479,"G3 Bb3 D4 F#4"],[1484,"G#3 B3 D#4 F##4"],[1489,"Ab3 Cb4 Eb4 G4"],[1494,"A3 C4 E4 G#4"],[1499,"A#3 C#4 E#4 G##4"],[1504,"Bb3 Db4 F4 A4"],[1509,"B3 D4 F#4 A#4"]]],["m7b5","ハーフディミニッシュ",["m7♭5","m7(b5)","min7-5","m7-5","-7b5","ø","ø7","halfdim","half diminished","半減七"],"7th",[[1514,"C4 Eb4 Gb4 Bb4"],[1519,"C#4 E4 G4 B4"],[1524,"Db4 Fb4 Abb4 Cb5"],[1529,"D4 F4 Ab4 C5"],[1534,"D#4 F#4 A4 C#5"],[1539,"Eb4 Gb4 Bbb4 Db5"],[1544,"E4 G4 Bb4 D5"],[1549,"F4 Ab4 Cb5 Eb5"],[1554,"F#4 A4 C5 E5"],[1559,"Gb4 Bbb4 Dbb5 Fb5"],[1564,"G3 Bb3 Db4 F4"],[1569,"G#3 B3 D4 F#4"],[1574,"Ab3 Cb4 Ebb4 Gb4"],[1579,"A3 C4 Eb4 G4"],[1584,"A#3 C#4 E4 G#4"],[1589,"Bb3 Db4 Fb4 Ab4"],[1594,"B3 D4 F4 A4"]]],["dim7","ディミニッシュ7",["°7","o7","diminished seventh","diminished7","減七"],"7th",[[1599,"C4 Eb4 Gb4 Bbb4"],[1604,"C#4 E4 G4 Bb4"],[1609,"Db4 Fb4 Abb4 Cbb5"],[1614,"D4 F4 Ab4 Cb5"],[1619,"D#4 F#4 A4 C5"],[1624,"Eb4 Gb4 Bbb4 Dbb5"],[1629,"E4 G4 Bb4 Db5"],[1634,"F4 Ab4 Cb5 Ebb5"],[1639,"F#4 A4 C5 Eb5"],[1644,"Gb4 Bbb4 Dbb5 Fbb5"],[1649,"G3 Bb3 Db4 Fb4"],[1654,"G#3 B3 D4 F4"],[1659,"Ab3 Cb4 Ebb4 Gbb4"],[1664,"A3 C4 Eb4 Gb4"],[1669,"A#3 C#4 E4 G4"],[1674,"Bb3 Db4 Fb4 Abb4"],[1679,"B3 D4 F4 Ab4"]]],["aug7","オーギュメント7",["+7","7#5","7(#5)","7+","7+5","augmented seventh"],"7th",[[1684,"C4 E4 G#4 Bb4"],[1689,"C#4 E#4 G##4 B4"],[1694,"Db4 F4 A4 Cb5"],[1699,"D4 F#4 A#4 C5"],[1704,"D#4 F##4 A##4 C#5"],[1709,"Eb4 G4 B4 Db5"],[1714,"E4 G#4 B#4 D5"],[1719,"F4 A4 C#5 Eb5"],[1724,"F#4 A#4 C##5 E5"],[1729,"Gb4 Bb4 D5 Fb5"],[1734,"G3 B3 D#4 F4"],[1739,"G#3 B#3 D##4 F#4"],[1744,"Ab3 C4 E4 Gb4"],[1749,"A3 C#4 E#4 G4"],[1754,"A#3 C##4 E##4 G#4"],[1759,"Bb3 D4 F#4 Ab4"],[1764,"B3 D#4 F##4 A4"]]],["aug(maj7)","オーギュメント・メジャー7",["augMaj7","augM7","+M7","+maj7","+Δ7","maj7#5","M7(#5)","Δ7#5","major seventh sharp five"],"7th",[[1769,"C4 E4 G#4 B4"],[1774,"C#4 E#4 G##4 B#4"],[1779,"Db4 F4 A4 C5"],[1784,"D4 F#4 A#4 C#5"],[1789,"D#4 F##4 A##4 C##5"],[1794,"Eb4 G4 B4 D5"],[1799,"E4 G#4 B#4 D#5"],[1804,"F4 A4 C#5 E5"],[1809,"F#3 A#3 C##4 E#4"],[1814,"Gb3 Bb3 D4 F4"],[1819,"G3 B3 D#4 F#4"],[1824,"G#3 B#3 D##4 F##4"],[1829,"Ab3 C4 E4 G4"],[1834,"A3 C#4 E#4 G#4"],[1839,"A#3 C##4 E##4 G##4"],[1844,"Bb3 D4 F#4 A4"],[1849,"B3 D#4 F##4 A#4"]]],["7sus4","7サス4",["7sus","sus7","sus4(7)","7(sus4)","sus4 7","7 suspended fourth"],"7th",[[1854,"C4 F4 G4 Bb4"],[1859,"C#4 F#4 G#4 B4"],[1864,"Db4 Gb4 Ab4 Cb5"],[1869,"D4 G4 A4 C5"],[1874,"D#4 G#4 A#4 C#5"],[1879,"Eb4 Ab4 Bb4 Db5"],[1884,"E4 A4 B4 D5"],[1889,"F4 Bb4 C5 Eb5"],[1894,"F#4 B4 C#5 E5"],[1899,"Gb4 Cb5 Db5 Fb5"],[1904,"G3 C4 D4 F4"],[1909,"G#3 C#4 D#4 F#4"],[1914,"Ab3 Db4 Eb4 Gb4"],[1919,"A3 D4 E4 G4"],[1924,"A#3 D#4 E#4 G#4"],[1929,"Bb3 Eb4 F4 Ab4"],[1934,"B3 E4 F#4 A4"]]],["7sus2","7サス2",["sus2(7)","7(sus2)","sus2 7","7 suspended second"],"7th",[[1939,"C4 D4 G4 Bb4"],[1944,"C#4 D#4 G#4 B4"],[1949,"Db4 Eb4 Ab4 Cb5"],[1954,"D4 E4 A4 C5"],[1959,"D#4 E#4 A#4 C#5"],[1964,"Eb4 F4 Bb4 Db5"],[1969,"E4 F#4 B4 D5"],[1974,"F4 G4 C5 Eb5"],[1979,"F#4 G#4 C#5 E5"],[1984,"Gb4 Ab4 Db5 Fb5"],[1989,"G3 A3 D4 F4"],[1994,"G#3 A#3 D#4 F#4"],[1999,"Ab3 Bb3 Eb4 Gb4"],[2004,"A3 B3 E4 G4"],[2009,"A#3 B#3 E#4 G#4"],[2014,"Bb3 C4 F4 Ab4"],[2019,"B3 C#4 F#4 A4"]]],["7b5","7フラット5",["7♭5","7(b5)","7-5","dom7b5","7 flat five"],"7th",[[2024,"C4 E4 Gb4 Bb4"],[2029,"C#4 E#4 G4 B4"],[2034,"Db4 F4 Abb4 Cb5"],[2039,"D4 F#4 Ab4 C5"],[2044,"D#4 F##4 A4 C#5"],[2049,"Eb4 G4 Bbb4 Db5"],[2054,"E4 G#4 Bb4 D5"],[2059,"F4 A4 Cb5 Eb5"],[2064,"F#4 A#4 C5 E5"],[2069,"Gb4 Bb4 Dbb5 Fb5"],[2074,"G3 B3 Db4 F4"],[2079,"G#3 B#3 D4 F#4"],[2084,"Ab3 C4 Ebb4 Gb4"],[2089,"A3 C#4 Eb4 G4"],[2094,"A#3 C##4 E4 G#4"],[2099,"Bb3 D4 Fb4 Ab4"],[2104,"B3 D#4 F4 A4"]]],["9","ドミナント9",["dom9","dominant9","dominant ninth"],"9th・11th・13th",[[2109,"C4 E4 G4 Bb4 D5"],[2115,"C#4 E#4 G#4 B4 D#5"],[2121,"Db4 F4 Ab4 Cb5 Eb5"],[2127,"D4 F#4 A4 C5 E5"],[2133,"D#4 F##4 A#4 C#5 E#5"],[2139,"Eb4 G4 Bb4 Db5 F5"],[2145,"E4 G#4 B4 D5 F#5"],[2151,"F3 A3 C4 Eb4 G4"],[2157,"F#3 A#3 C#4 E4 G#4"],[2163,"Gb3 Bb3 Db4 Fb4 Ab4"],[2169,"G3 B3 D4 F4 A4"],[2175,"G#3 B#3 D#4 F#4 A#4"],[2181,"Ab3 C4 Eb4 Gb4 Bb4"],[2187,"A3 C#4 E4 G4 B4"],[2193,"A#3 C##4 E#4 G#4 B#4"],[2199,"Bb3 D4 F4 Ab4 C5"],[2205,"B3 D#4 F#4 A4 C#5"]]],["maj9","メジャー9",["M9","Δ9","△9","major9","major ninth"],"9th・11th・13th",[[2211,"C4 E4 G4 B4 D5"],[2217,"C#4 E#4 G#4 B#4 D#5"],[2223,"Db4 F4 Ab4 C5 Eb5"],[2229,"D4 F#4 A4 C#5 E5"],[2235,"D#4 F##4 A#4 C##5 E#5"],[2241,"Eb4 G4 Bb4 D5 F5"],[2247,"E4 G#4 B4 D#5 F#5"],[2253,"F3 A3 C4 E4 G4"],[2259,"F#3 A#3 C#4 E#4 G#4"],[2265,"Gb3 Bb3 Db4 F4 Ab4"],[2271,"G3 B3 D4 F#4 A4"],[2277,"G#3 B#3 D#4 F##4 A#4"],[2283,"Ab3 C4 Eb4 G4 Bb4"],[2289,"A3 C#4 E4 G#4 B4"],[2295,"A#3 C##4 E#4 G##4 B#4"],[2301,"Bb3 D4 F4 A4 C5"],[2307,"B3 D#4 F#4 A#4 C#5"]]],["m9","マイナー9",["min9","-9","minor9","minor ninth"],"9th・11th・13th",[[2313,"C4 Eb4 G4 Bb4 D5"],[2319,"C#4 E4 G#4 B4 D#5"],[2325,"Db4 Fb4 Ab4 Cb5 Eb5"],[2331,"D4 F4 A4 C5 E5"],[2337,"D#4 F#4 A#4 C#5 E#5"],[2343,"Eb4 Gb4 Bb4 Db5 F5"],[2349,"E4 G4 B4 D5 F#5"],[2355,"F3 Ab3 C4 Eb4 G4"],[2361,"F#3 A3 C#4 E4 G#4"],[2367,"Gb3 Bbb3 Db4 Fb4 Ab4"],[2373,"G3 Bb3 D4 F4 A4"],[2379,"G#3 B3 D#4 F#4 A#4"],[2385,"Ab3 Cb4 Eb4 Gb4 Bb4"],[2391,"A3 C4 E4 G4 B4"],[2397,"A#3 C#4 E#4 G#4 B#4"],[2403,"Bb3 Db4 F4 Ab4 C5"],[2409,"B3 D4 F#4 A4 C#5"]]],["11","ドミナント11",["dom11","dominant11","dominant eleventh"],"9th・11th・13th",[[2415,"C4 E4 G4 Bb4 D5 F5"],[2422,"C#4 E#4 G#4 B4 D#5 F#5"],[2429,"Db4 F4 Ab4 Cb5 Eb5 Gb5"],[2436,"D4 F#4 A4 C5 E5 G5"],[2443,"D#3 F##3 A#3 C#4 E#4 G#4"],[2450,"Eb3 G3 Bb3 Db4 F4 Ab4"],[2457,"E3 G#3 B3 D4 F#4 A4"],[2464,"F3 A3 C4 Eb4 G4 Bb4"],[2471,"F#3 A#3 C#4 E4 G#4 B4"],[2478,"Gb3 Bb3 Db4 Fb4 Ab4 Cb5"],[2485,"G3 B3 D4 F4 A4 C5"],[2492,"G#3 B#3 D#4 F#4 A#4 C#5"],[2499,"Ab3 C4 Eb4 Gb4 Bb4 Db5"],[2506,"A3 C#4 E4 G4 B4 D5"],[2513,"A#3 C##4 E#4 G#4 B#4 D#5"],[2520,"Bb3 D4 F4 Ab4 C5 Eb5"],[2527,"B3 D#4 F#4 A4 C#5 E5"]]],["maj11","メジャー11",["M11","Δ11","△11","major11","major eleventh"],"9th・11th・13th",[[2534,"C4 E4 G4 B4 D5 F5"],[2541,"C#4 E#4 G#4 B#4 D#5 F#5"],[2548,"Db4 F4 Ab4 C5 Eb5 Gb5"],[2555,"D4 F#4 A4 C#5 E5 G5"],[2562,"D#3 F##3 A#3 C##4 E#4 G#4"],[2569,"Eb3 G3 Bb3 D4 F4 Ab4"],[2576,"E3 G#3 B3 D#4 F#4 A4"],[2583,"F3 A3 C4 E4 G4 Bb4"],[2590,"F#3 A#3 C#4 E#4 G#4 B4"],[2597,"Gb3 Bb3 Db4 F4 Ab4 Cb5"],[2604,"G3 B3 D4 F#4 A4 C5"],[2611,"G#3 B#3 D#4 F##4 A#4 C#5"],[2618,"Ab3 C4 Eb4 G4 Bb4 Db5"],[2625,"A3 C#4 E4 G#4 B4 D5"],[2632,"A#3 C##4 E#4 G##4 B#4 D#5"],[2639,"Bb3 D4 F4 A4 C5 Eb5"],[2646,"B3 D#4 F#4 A#4 C#5 E5"]]],["m11","マイナー11",["min11","-11","minor11","minor eleventh"],"9th・11th・13th",[[2653,"C4 Eb4 G4 Bb4 D5 F5"],[2660,"C#4 E4 G#4 B4 D#5 F#5"],[2667,"Db4 Fb4 Ab4 Cb5 Eb5 Gb5"],[2674,"D4 F4 A4 C5 E5 G5"],[2681,"D#3 F#3 A#3 C#4 E#4 G#4"],[2688,"Eb3 Gb3 Bb3 Db4 F4 Ab4"],[2695,"E3 G3 B3 D4 F#4 A4"],[2702,"F3 Ab3 C4 Eb4 G4 Bb4"],[2709,"F#3 A3 C#4 E4 G#4 B4"],[2716,"Gb3 Bbb3 Db4 Fb4 Ab4 Cb5"],[2723,"G3 Bb3 D4 F4 A4 C5"],[2730,"G#3 B3 D#4 F#4 A#4 C#5"],[2737,"Ab3 Cb4 Eb4 Gb4 Bb4 Db5"],[2744,"A3 C4 E4 G4 B4 D5"],[2751,"A#3 C#4 E#4 G#4 B#4 D#5"],[2758,"Bb3 Db4 F4 Ab4 C5 Eb5"],[2765,"B3 D4 F#4 A4 C#5 E5"]]],["13","ドミナント13",["dom13","dominant13","dominant thirteenth"],"9th・11th・13th",[[2772,"C4 E4 G4 Bb4 D5 F5 A5"],[2780,"C#3 E#3 G#3 B3 D#4 F#4 A#4"],[2788,"Db3 F3 Ab3 Cb4 Eb4 Gb4 Bb4"],[2796,"D3 F#3 A3 C4 E4 G4 B4"],[2804,"D#3 F##3 A#3 C#4 E#4 G#4 B#4"],[2812,"Eb3 G3 Bb3 Db4 F4 Ab4 C5"],[2820,"E3 G#3 B3 D4 F#4 A4 C#5"],[2828,"F3 A3 C4 Eb4 G4 Bb4 D5"],[2836,"F#3 A#3 C#4 E4 G#4 B4 D#5"],[2844,"Gb3 Bb3 Db4 Fb4 Ab4 Cb5 Eb5"],[2852,"G3 B3 D4 F4 A4 C5 E5"],[2860,"G#3 B#3 D#4 F#4 A#4 C#5 E#5"],[2868,"Ab3 C4 Eb4 Gb4 Bb4 Db5 F5"],[2876,"A3 C#4 E4 G4 B4 D5 F#5"],[2884,"A#3 C##4 E#4 G#4 B#4 D#5 F##5"],[2892,"Bb3 D4 F4 Ab4 C5 Eb5 G5"],[2900,"B3 D#4 F#4 A4 C#5 E5 G#5"]]],["maj13","メジャー13",["M13","Δ13","△13","major13","major thirteenth"],"9th・11th・13th",[[2908,"C4 E4 G4 B4 D5 F5 A5"],[2916,"C#3 E#3 G#3 B#3 D#4 F#4 A#4"],[2924,"Db3 F3 Ab3 C4 Eb4 Gb4 Bb4"],[2932,"D3 F#3 A3 C#4 E4 G4 B4"],[2940,"D#3 F##3 A#3 C##4 E#4 G#4 B#4"],[2948,"Eb3 G3 Bb3 D4 F4 Ab4 C5"],[2956,"E3 G#3 B3 D#4 F#4 A4 C#5"],[2964,"F3 A3 C4 E4 G4 Bb4 D5"],[2972,"F#3 A#3 C#4 E#4 G#4 B4 D#5"],[2980,"Gb3 Bb3 Db4 F4 Ab4 Cb5 Eb5"],[2988,"G3 B3 D4 F#4 A4 C5 E5"],[2996,"G#3 B#3 D#4 F##4 A#4 C#5 E#5"],[3004,"Ab3 C4 Eb4 G4 Bb4 Db5 F5"],[3012,"A3 C#4 E4 G#4 B4 D5 F#5"],[3020,"A#3 C##4 E#4 G##4 B#4 D#5 F##5"],[3028,"Bb3 D4 F4 A4 C5 Eb5 G5"],[3036,"B3 D#4 F#4 A#4 C#5 E5 G#5"]]],["m13","マイナー13",["min13","-13","minor13","minor thirteenth"],"9th・11th・13th",[[3044,"C4 Eb4 G4 Bb4 D5 F5 A5"],[3052,"C#3 E3 G#3 B3 D#4 F#4 A#4"],[3060,"Db3 Fb3 Ab3 Cb4 Eb4 Gb4 Bb4"],[3068,"D3 F3 A3 C4 E4 G4 B4"],[3076,"D#3 F#3 A#3 C#4 E#4 G#4 B#4"],[3084,"Eb3 Gb3 Bb3 Db4 F4 Ab4 C5"],[3092,"E3 G3 B3 D4 F#4 A4 C#5"],[3100,"F3 Ab3 C4 Eb4 G4 Bb4 D5"],[3108,"F#3 A3 C#4 E4 G#4 B4 D#5"],[3116,"Gb3 Bbb3 Db4 Fb4 Ab4 Cb5 Eb5"],[3124,"G3 Bb3 D4 F4 A4 C5 E5"],[3132,"G#3 B3 D#4 F#4 A#4 C#5 E#5"],[3140,"Ab3 Cb4 Eb4 Gb4 Bb4 Db5 F5"],[3148,"A3 C4 E4 G4 B4 D5 F#5"],[3156,"A#3 C#4 E#4 G#4 B#4 D#5 F##5"],[3164,"Bb3 Db4 F4 Ab4 C5 Eb5 G5"],[3172,"B3 D4 F#4 A4 C#5 E5 G#5"]]],["7(b9)","7フラット9",["7b9","7♭9","7-9","7 flat ninth","dom7b9"],"テンション変化",[[3180,"C4 E4 G4 Bb4 Db5"],[3186,"C#4 E#4 G#4 B4 D5"],[3192,"Db4 F4 Ab4 Cb5 Ebb5"],[3198,"D4 F#4 A4 C5 Eb5"],[3204,"D#4 F##4 A#4 C#5 E5"],[3210,"Eb4 G4 Bb4 Db5 Fb5"],[3216,"E4 G#4 B4 D5 F5"],[3222,"F3 A3 C4 Eb4 Gb4"],[3228,"F#3 A#3 C#4 E4 G4"],[3234,"Gb3 Bb3 Db4 Fb4 Abb4"],[3240,"G3 B3 D4 F4 Ab4"],[3246,"G#3 B#3 D#4 F#4 A4"],[3252,"Ab3 C4 Eb4 Gb4 Bbb4"],[3258,"A3 C#4 E4 G4 Bb4"],[3264,"A#3 C##4 E#4 G#4 B4"],[3270,"Bb3 D4 F4 Ab4 Cb5"],[3276,"B3 D#4 F#4 A4 C5"]]],["7(#9)","7シャープ9",["7#9","7♯9","7+9","7 sharp ninth","dom7#9"],"テンション変化",[[3282,"C4 E4 G4 Bb4 D#5"],[3288,"C#4 E#4 G#4 B4 D##5"],[3294,"Db4 F4 Ab4 Cb5 E5"],[3300,"D4 F#4 A4 C5 E#5"],[3306,"D#4 F##4 A#4 C#5 E##5"],[3312,"Eb4 G4 Bb4 Db5 F#5"],[3318,"E3 G#3 B3 D4 F##4"],[3324,"F3 A3 C4 Eb4 G#4"],[3330,"F#3 A#3 C#4 E4 G##4"],[3336,"Gb3 Bb3 Db4 Fb4 A4"],[3342,"G3 B3 D4 F4 A#4"],[3348,"G#3 B#3 D#4 F#4 A##4"],[3354,"Ab3 C4 Eb4 Gb4 B4"],[3360,"A3 C#4 E4 G4 B#4"],[3366,"A#3 C##4 E#4 G#4 B##4"],[3372,"Bb3 D4 F4 Ab4 C#5"],[3378,"B3 D#4 F#4 A4 C##5"]]],["7(#11)","7シャープ11",["7#11","7♯11","7+11","7 sharp eleventh","dom7#11"],"テンション変化",[[3384,"C4 E4 G4 Bb4 F#5"],[3390,"C#4 E#4 G#4 B4 F##5"],[3396,"Db4 F4 Ab4 Cb5 G5"],[3402,"D4 F#4 A4 C5 G#5"],[3408,"D#3 F##3 A#3 C#4 G##4"],[3414,"Eb3 G3 Bb3 Db4 A4"],[3420,"E3 G#3 B3 D4 A#4"],[3426,"F3 A3 C4 Eb4 B4"],[3432,"F#3 A#3 C#4 E4 B#4"],[3438,"Gb3 Bb3 Db4 Fb4 C5"],[3444,"G3 B3 D4 F4 C#5"],[3450,"G#3 B#3 D#4 F#4 C##5"],[3456,"Ab3 C4 Eb4 Gb4 D5"],[3462,"A3 C#4 E4 G4 D#5"],[3468,"A#3 C##4 E#4 G#4 D##5"],[3474,"Bb3 D4 F4 Ab4 E5"],[3480,"B3 D#4 F#4 A4 E#5"]]],["7(b13)","7フラット13",["7b13","7♭13","7-13","7 flat thirteenth","dom7b13"],"テンション変化",[[3486,"C4 E4 G4 Bb4 Ab5"],[3492,"C#4 E#4 G#4 B4 A5"],[3498,"Db4 F4 Ab4 Cb5 Bbb5"],[3504,"D3 F#3 A3 C4 Bb4"],[3510,"D#3 F##3 A#3 C#4 B4"],[3516,"Eb3 G3 Bb3 Db4 Cb5"],[3522,"E3 G#3 B3 D4 C5"],[3528,"F3 A3 C4 Eb4 Db5"],[3534,"F#3 A#3 C#4 E4 D5"],[3540,"Gb3 Bb3 Db4 Fb4 Ebb5"],[3546,"G3 B3 D4 F4 Eb5"],[3552,"G#3 B#3 D#4 F#4 E5"],[3558,"Ab3 C4 Eb4 Gb4 Fb5"],[3564,"A3 C#4 E4 G4 F5"],[3570,"A#3 C##4 E#4 G#4 F#5"],[3576,"Bb3 D4 F4 Ab4 Gb5"],[3582,"B3 D#4 F#4 A4 G5"]]],["7(b9,#5)","7フラット9・シャープ5",["7b9#5","7#5b9","7(#5,b9)","7-9+5","aug7b9","7(#5)(b9)"],"テンション変化",[[3588,"C4 E4 G#4 Bb4 Db5"],[3594,"C#4 E#4 G##4 B4 D5"],[3600,"Db4 F4 A4 Cb5 Ebb5"],[3606,"D4 F#4 A#4 C5 Eb5"],[3612,"D#4 F##4 A##4 C#5 E5"],[3618,"Eb4 G4 B4 Db5 Fb5"],[3624,"E4 G#4 B#4 D5 F5"],[3630,"F3 A3 C#4 Eb4 Gb4"],[3636,"F#3 A#3 C##4 E4 G4"],[3642,"Gb3 Bb3 D4 Fb4 Abb4"],[3648,"G3 B3 D#4 F4 Ab4"],[3654,"G#3 B#3 D##4 F#4 A4"],[3660,"Ab3 C4 E4 Gb4 Bbb4"],[3666,"A3 C#4 E#4 G4 Bb4"],[3672,"A#3 C##4 E##4 G#4 B4"],[3678,"Bb3 D4 F#4 Ab4 Cb5"],[3684,"B3 D#4 F##4 A4 C5"]]],["7(#9,b5)","7シャープ9・フラット5",["7#9b5","7b5#9","7(b5,#9)","7+9-5","7(b5)(#9)"],"テンション変化",[[3690,"C4 E4 Gb4 Bb4 D#5"],[3696,"C#4 E#4 G4 B4 D##5"],[3702,"Db4 F4 Abb4 Cb5 E5"],[3708,"D4 F#4 Ab4 C5 E#5"],[3714,"D#4 F##4 A4 C#5 E##5"],[3720,"Eb4 G4 Bbb4 Db5 F#5"],[3726,"E3 G#3 Bb3 D4 F##4"],[3732,"F3 A3 Cb4 Eb4 G#4"],[3738,"F#3 A#3 C4 E4 G##4"],[3744,"Gb3 Bb3 Dbb4 Fb4 A4"],[3750,"G3 B3 Db4 F4 A#4"],[3756,"G#3 B#3 D4 F#4 A##4"],[3762,"Ab3 C4 Ebb4 Gb4 B4"],[3768,"A3 C#4 Eb4 G4 B#4"],[3774,"A#3 C##4 E4 G#4 B##4"],[3780,"Bb3 D4 Fb4 Ab4 C#5"],[3786,"B3 D#4 F4 A4 C##5"]]],["7alt","7オルタード",["alt","7(altered)","7altered","altered dominant","7(b5,b9,#9,b13)"],"テンション変化",[[3792,"C4 E4 Gb4 Bb4 Db5 D#5 Ab5"],[3800,"C#4 E#4 G4 B4 D5 D##5 A5"],[3808,"Db4 F4 Abb4 Cb5 Ebb5 E5 Bbb5"],[3816,"D3 F#3 Ab3 C4 Eb4 E#4 Bb4"],[3824,"D#3 F##3 A3 C#4 E4 E##4 B4"],[3832,"Eb3 G3 Bbb3 Db4 Fb4 F#4 Cb5"],[3840,"E3 G#3 Bb3 D4 F4 F##4 C5"],[3848,"F3 A3 Cb4 Eb4 Gb4 G#4 Db5"],[3856,"F#3 A#3 C4 E4 G4 G##4 D5"],[3864,"Gb3 Bb3 Dbb4 Fb4 Abb4 A4 Ebb5"],[3872,"G3 B3 Db4 F4 Ab4 A#4 Eb5"],[3880,"G#3 B#3 D4 F#4 A4 A##4 E5"],[3888,"Ab3 C4 Ebb4 Gb4 Bbb4 B4 Fb5"],[3896,"A3 C#4 Eb4 G4 Bb4 B#4 F5"],[3904,"A#3 C##4 E4 G#4 B4 B##4 F#5"],[3912,"Bb3 D4 Fb4 Ab4 Cb5 C#5 Gb5"],[3920,"B3 D#4 F4 A4 C5 C##5 G5"]]],["maj7(#11)","メジャー7シャープ11",["maj7#11","M7(#11)","M7+11","Δ7#11","maj7♯11","major seventh sharp eleventh"],"テンション変化",[[3928,"C4 E4 G4 B4 F#5"],[3934,"C#4 E#4 G#4 B#4 F##5"],[3940,"Db4 F4 Ab4 C5 G5"],[3946,"D4 F#4 A4 C#5 G#5"],[3952,"D#3 F##3 A#3 C##4 G##4"],[3958,"Eb3 G3 Bb3 D4 A4"],[3964,"E3 G#3 B3 D#4 A#4"],[3970,"F3 A3 C4 E4 B4"],[3976,"F#3 A#3 C#4 E#4 B#4"],[3982,"Gb3 Bb3 Db4 F4 C5"],[3988,"G3 B3 D4 F#4 C#5"],[3994,"G#3 B#3 D#4 F##4 C##5"],[4000,"Ab3 C4 Eb4 G4 D5"],[4006,"A3 C#4 E4 G#4 D#5"],[4012,"A#3 C##4 E#4 G##4 D##5"],[4018,"Bb3 D4 F4 A4 E5"],[4024,"B3 D#4 F#4 A#4 E#5"]]]]}</script>
+<script>"use strict";
+
+const atlas = JSON.parse(document.getElementById("atlas-data").textContent);
+const qualities = atlas.qualities.map(([suffix, name, aliases, family, rows]) => ({ suffix, name, aliases, family, rows }));
+const chromas = new Map([["C",0],["D",2],["E",4],["F",5],["G",7],["A",9],["B",11]]);
+const solfege = [["ファ","F"],["ド","C"],["レ","D"],["ミ","E"],["ソ","G"],["ラ","A"],["シ","B"]];
+
+function unpack(text) {
+  return text.normalize("NFKC").trim()
+    .replace(/[♯﹟]/g, "#").replace(/♭/g, "b")
+    .replace(/𝄪/g, "##").replace(/𝄫/g, "bb")
+    .replace(/[−–—]/g, "-").replace(/[／⁄]/g, "/")
+    .replace(/シャープ/g, "#").replace(/フラット/g, "b");
+}
+
+function flavor(text) {
+  return unpack(text)
+    .replace(/[Δ△](?=\d)/g, "maj").replace(/[Δ△]/g, "maj7")
+    .replace(/M(?=\d|$)/g, "maj")
+    .toLowerCase().replace(/[\s()[\]{}.,、・]/g, "");
+}
+
+const aliases = new Map();
+qualities.forEach((quality) => {
+  for (const word of [quality.suffix, quality.name, ...quality.aliases]) {
+    const key = flavor(word);
+    if (!aliases.has(key)) aliases.set(key, []);
+    const entries = aliases.get(key);
+    if (!entries.includes(quality)) entries.push(quality);
+  }
+});
+
+function rootPrefix(value) {
+  const kana = solfege.find(([name]) => value.startsWith(name));
+  const text = kana ? kana[1] + value.slice(kana[0].length) : value;
+  const result = text.match(/^([A-Ga-g])([#b]{1,2})?\s*/);
+  if (!result) return null;
+  const note = result[1].toUpperCase() + (result[2] ?? "");
+  return { note, tail: text.slice(result[0].length) };
+}
+
+function pitchClass(note) {
+  const alteration = [...note.slice(1)].reduce((sum, character) => sum + (character === "#" ? 1 : -1), 0);
+  return (chromas.get(note[0]) + alteration + 12) % 12;
+}
+
+function spellings(root) {
+  const matches = atlas.roots.filter((item) => pitchClass(item) === pitchClass(root));
+  return matches.includes(root) ? [root, ...matches.filter((item) => item !== root)] : matches;
+}
+
+function titleFor(root, quality) { return root + quality.suffix; }
+
+function resultFor(root, quality, bass = null) {
+  const [marker, noteString] = quality.rows[atlas.roots.indexOf(root)];
+  const notes = noteString.split(" ");
+  const bassIndex = bass ? notes.findIndex((note) => pitchClass(note.slice(0, -1)) === pitchClass(bass)) : -1;
+  return {
+    root, quality, marker, notes, bass, bassIndex, label: titleFor(root, quality),
+    inversionBar: bassIndex >= 0 ? marker + 1 + bassIndex : null,
+  };
+}
+
+function find(text) {
+  const raw = unpack(text);
+  const root = rootPrefix(raw);
+  const suffixOnly = aliases.get(flavor(raw));
+  if (!root) {
+    if (suffixOnly) return { type: "quality", qualities: suffixOnly };
+    const prefix = flavor(raw);
+    return { type: "suggestions", qualities: qualities.filter((item) =>
+      [item.suffix, item.name, ...item.aliases].some((word) => flavor(word).startsWith(prefix))).slice(0, 8) };
+  }
+
+  let suffix = root.tail.trim();
+  let bass = null;
+  const slash = suffix.lastIndexOf("/");
+  if (slash >= 0) {
+    const candidate = rootPrefix(suffix.slice(slash + 1).trim());
+    if (candidate && !candidate.tail) {
+      bass = candidate.note;
+      suffix = suffix.slice(0, slash).trim();
+    }
+  }
+
+  const found = aliases.get(flavor(suffix));
+  if (found) {
+    const ordered = [...found].sort((a, b) => Number(b.suffix === suffix) - Number(a.suffix === suffix));
+    return { type: "chord", root, matches: ordered.flatMap((item) =>
+      spellings(root.note).map((note) => resultFor(note, item, bass))) };
+  }
+  if (suffixOnly) return { type: "quality", qualities: suffixOnly };
+  const needle = flavor(suffix);
+  return { type: "suggestions", root, qualities: qualities.filter((item) =>
+    [item.suffix, item.name, ...item.aliases].some((word) => flavor(word).startsWith(needle))).slice(0, 8) };
+}
+
+const byId = (id) => document.getElementById(id);
+const query = byId("query");
+const rootSelect = byId("root");
+const results = byId("results");
+const mode = byId("mode");
+const status = byId("status");
+const numbers = ["基本形", "第1転回形", "第2転回形", "第3転回形", "第4転回形", "第5転回形", "第6転回形"];
+const example = "EmM7";
+let activeFamily = "すべて";
+let clearStatus;
+
+function el(tag, content = "", className = "") {
+  const element = document.createElement(tag);
+  element.textContent = content;
+  element.className = className;
+  return element;
+}
+
+function button(label, action, value, className = "") {
+  const item = el("button", label, className);
+  item.type = "button";
+  item.dataset[action] = value;
+  return item;
+}
+
+function noteText(note) {
+  return note.replace(/##/g, "𝄪").replace(/bb/g, "𝄫").replace(/#/g, "♯").replace(/b/g, "♭");
+}
+
+function titleOptions(options, root) {
+  const list = el("div", "", "result-options");
+  for (const quality of options) {
+    const value = titleFor(root, quality);
+    list.append(button(value, "query", value));
+  }
+  return list;
+}
+
+function resultContent(item, others, input) {
+  const fragment = document.createDocumentFragment();
+  const body = el("div", "", "result-body");
+  const identity = el("div");
+  const title = el("code", item.label, "result-title");
+  title.tabIndex = -1;
+  title.id = "current-result";
+  const metadata = el("div", "", "result-meta");
+  metadata.append(
+    el("span", item.quality.name),
+    el("span", item.notes.map((note) => noteText(note)).join(" ")),
+    el("span", "目印 " + item.marker + "小節"),
+  );
+  identity.append(title, metadata);
+  const actions = el("div", "", "copy-block");
+  actions.append(
+    button("検索語をコピー", "copy", item.label, "primary"),
+    button("目印の小節番号", "copy", item.marker, "secondary"),
+  );
+  body.append(identity, actions);
+  fragment.append(body);
+
+  const extra = el("div", "", "extra");
+  if (item.inversionBar !== null) {
+    const slash = el("div", "", "slash");
+    slash.append(
+      el("strong", input + " → " + numbers[item.bassIndex]),
+      el("span", item.inversionBar + "小節"),
+      button("小節番号をコピー", "copy", item.inversionBar, "small-copy"),
+    );
+    extra.append(slash);
+  } else if (item.bass) {
+    extra.append(el("p", noteText(item.bass) + " はこのコードの構成音にないため、辞典にこのベース指定の譜面はありません。"));
+  }
+
+  const all = el("details", "", "inversions");
+  all.append(el("summary", "基本形と転回形の小節番号"));
+  const inversionList = el("ul");
+  item.notes.forEach((note, index) => {
+    const bar = item.marker + 1 + index;
+    const line = el("li");
+    line.append(el("span", numbers[index] + " · ベース " + noteText(note.slice(0, -1))),
+      button(bar + "小節", "copy", bar, "small-copy"));
+    inversionList.append(line);
+  });
+  all.append(inversionList);
+  extra.append(all);
+  fragment.append(extra);
+
+  if (others.length) {
+    const related = el("div", "", "related");
+    const relatedName = others.every((candidate) => candidate.quality === item.quality) ? "異名同音" : "ほかの候補";
+    related.append(el("p", relatedName));
+    for (const match of others) {
+      const value = match.label + (item.bass ? "/" + item.bass : "");
+      related.append(button(match.label, "query", value));
+    }
+    fragment.append(related);
+  }
+  return fragment;
+}
+
+function renderSearch() {
+  const text = query.value.trim();
+  byId("clear").hidden = !text;
+  const input = text || example;
+  const result = find(input);
+  if (result.type === "chord") {
+    const [first, ...others] = result.matches;
+    mode.textContent = !text ? "検索例 " + example : first.label === unpack(text) ? "登録表記" : "入力 " + text;
+    results.replaceChildren(resultContent(first, others, input));
+    return;
+  }
+
+  mode.textContent = result.type === "quality" ? "コードの種類" : "";
+  const card = el("div", "", "no-match");
+  const root = result.root ? spellings(result.root.note)[0] : rootSelect.value;
+  if (result.type === "quality") {
+    card.append(el("h3", result.qualities[0].name),
+      el("p", "ルート音を選ぶと、譜面の検索語と小節番号が表示されます。"));
+    const options = el("div", "", "result-options");
+    for (const note of atlas.roots) {
+      const label = titleFor(note, result.qualities[0]);
+      options.append(button(label, "query", label));
+    }
+    card.append(options);
+  } else {
+    card.append(el("h3", "対応するコードが見つかりませんでした"),
+      el("p", "Cmaj7、B♭7♭9、マイナーメジャーセブンなどの形で検索できます。"));
+    if (result.qualities.length) card.append(titleOptions(result.qualities, root));
+  }
+  results.replaceChildren(card);
+}
+
+function renderTable() {
+  const rows = [];
+  const root = rootSelect.value;
+  for (const quality of qualities) {
+    if (activeFamily !== "すべて" && activeFamily !== quality.family) continue;
+    const row = el("tr");
+    const name = el("th", quality.name, "kind");
+    name.scope = "row";
+    const aliasCell = el("td");
+    const aliasList = el("div", "", "aliases");
+    const samples = [...new Set(quality.aliases.slice(0, 4))];
+    for (const alias of samples) {
+      const text = root + alias;
+      aliasList.append(button(text, "query", text));
+    }
+    aliasCell.append(aliasList);
+    const output = el("td");
+    const target = titleFor(root, quality);
+    const controls = el("div", "", "key-cell");
+    controls.append(el("code", target), button("コピー", "copy", target, "small-copy"));
+    controls.lastChild.setAttribute("aria-label", target + " をコピー");
+    output.append(controls);
+    row.append(name, aliasCell, output);
+    rows.push(row);
+  }
+  byId("rows").replaceChildren(...rows);
+}
+
+function startLookup(text, reveal = false) {
+  query.value = text;
+  renderSearch();
+  if (reveal) {
+    byId("result-heading").scrollIntoView({ block: "nearest" });
+  }
+}
+
+async function copy(value) {
+  let copied = false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value);
+      copied = true;
+    }
+  } catch {
+    // File URLs and some browser settings require the selection-based copy path.
+  }
+  if (!copied) {
+    const oldFocus = document.activeElement;
+    const field = el("textarea");
+    field.setAttribute("aria-label", "コピーする検索語");
+    field.className = "manual-copy";
+    field.readOnly = true;
+    field.value = value;
+    document.body.append(field);
+    field.select();
+    try { copied = document.execCommand("copy"); } catch { copied = false; }
+    if (copied) {
+      field.remove();
+      oldFocus?.focus({ preventScroll: true });
+    } else {
+      field.classList.add("show-copy");
+      field.addEventListener("blur", () => field.remove(), { once: true });
+    }
+  }
+  status.textContent = copied ? value + " をコピーしました" : "選択中の文字を ⌘C でコピーできます";
+  clearTimeout(clearStatus);
+  clearStatus = setTimeout(() => { status.textContent = ""; }, 2800);
+}
+
+for (const root of atlas.roots) {
+  const option = el("option", noteText(root));
+  option.value = root;
+  rootSelect.append(option);
+}
+const filters = byId("filters");
+for (const family of ["すべて", ...new Set(qualities.map((item) => item.family))]) {
+  const filter = button(family, "family", family);
+  filter.setAttribute("aria-pressed", String(family === activeFamily));
+  filters.append(filter);
+}
+rootSelect.addEventListener("change", renderTable);
+query.addEventListener("input", renderSearch);
+byId("clear").addEventListener("click", () => { startLookup(""); query.focus(); });
+byId("search-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderSearch();
+  byId("current-result")?.focus({ preventScroll: true });
+});
+document.addEventListener("click", (event) => {
+  const control = event.target.closest("button");
+  if (!control) return;
+  if (control.dataset.copy) copy(control.dataset.copy);
+  if (control.dataset.query) startLookup(control.dataset.query, true);
+  if (control.dataset.family) {
+    activeFamily = control.dataset.family;
+    for (const filter of filters.children) filter.setAttribute("aria-pressed", String(filter === control));
+    renderTable();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+  if (event.key === "/" && !event.target.closest("input, textarea, select, [contenteditable]")) {
+    event.preventDefault();
+    query.focus();
+    query.select();
+  }
+});
+
+renderSearch();
+renderTable();
+</script>
+</body>
+</html>

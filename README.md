@@ -2,6 +2,10 @@
 
 [Chord_Atlas.mscz をダウンロード](https://github.com/N494n0tK/chord-for-musescore/raw/refs/heads/main/Chord_Atlas.mscz)
 
+[検索表をダウンロード（HTML）](https://github.com/N494n0tK/chord-for-musescore/raw/refs/heads/main/docs/index.html)
+
+`EmM7`、`EminMaj7`、`EmΔ7` などを入力すると、譜面の検索語 `Em(maj7)` と目印の小節番号が分かります。HTMLをブラウザで開いて使えます。
+
 MuseScore Studio 4 で開けるコード辞典です。12音のルートを、C♯ と D♭ のような異名同音も含めて17表記で収録しました。43種類 × 17表記で 731 コード、基本形と転回形を合わせて 3,298 個の和音があります。
 
 ## 探し方と貼り付け方
